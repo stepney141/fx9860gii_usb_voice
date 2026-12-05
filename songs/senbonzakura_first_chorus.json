@@ -1,0 +1,2463 @@
+{
+  "title": "千本桜：最初のサビ",
+  "tempo_bpm": 154,
+  "ticks_per_quarter": 960,
+  "tail_beats": "1",
+  "source": {
+    "file": "senbonzakura_source.musicxml",
+    "sha256": "dc7dd47b03e02492a8c9ccf6af7d17b3b157a65634a5290c5319b5791e4e2cfb",
+    "part_id": "P1",
+    "start_tick": 122640,
+    "end_tick": 185160,
+    "pitch_policy": "Preserve every source pitch change and rest; no transposition."
+  },
+  "voice": [
+    {
+      "note": 60,
+      "beats": "1/8",
+      "phonemes": [
+        "S"
+      ],
+      "mora_index": 0
+    },
+    {
+      "note": 62,
+      "beats": "7/240",
+      "phonemes": [
+        "S"
+      ],
+      "continuation": true,
+      "mora_index": 0
+    },
+    {
+      "note": 62,
+      "beats": "17/60",
+      "phonemes": [
+        "JP_E"
+      ],
+      "mora_index": 0
+    },
+    {
+      "note": 65,
+      "beats": "1/2",
+      "phonemes": [
+        "JP_N"
+      ],
+      "mora_index": 1
+    },
+    {
+      "note": 65,
+      "beats": "33/320",
+      "phonemes": [
+        "B"
+      ],
+      "mora_index": 2
+    },
+    {
+      "note": 65,
+      "beats": "47/320",
+      "phonemes": [
+        "JP_O"
+      ],
+      "mora_index": 2
+    },
+    {
+      "note": 67,
+      "beats": "1/4",
+      "phonemes": [
+        "JP_O"
+      ],
+      "continuation": true,
+      "mora_index": 2
+    },
+    {
+      "note": 67,
+      "beats": "1/4",
+      "phonemes": [
+        "JP_N"
+      ],
+      "mora_index": 3
+    },
+    {
+      "note": 67,
+      "beats": "37/240",
+      "phonemes": [
+        "Z"
+      ],
+      "mora_index": 4
+    },
+    {
+      "note": 67,
+      "beats": "143/240",
+      "phonemes": [
+        "JP_A"
+      ],
+      "mora_index": 4
+    },
+    {
+      "note": 67,
+      "beats": "33/320",
+      "phonemes": [
+        "K"
+      ],
+      "mora_index": 5
+    },
+    {
+      "note": 67,
+      "beats": "27/320",
+      "phonemes": [
+        "JP_U"
+      ],
+      "mora_index": 5
+    },
+    {
+      "note": 69,
+      "beats": "5/16",
+      "phonemes": [
+        "JP_U"
+      ],
+      "continuation": true,
+      "mora_index": 5
+    },
+    {
+      "note": 67,
+      "beats": "31/480",
+      "phonemes": [
+        "JP_R"
+      ],
+      "mora_index": 6
+    },
+    {
+      "note": 67,
+      "beats": "89/480",
+      "phonemes": [
+        "JP_A"
+      ],
+      "mora_index": 6
+    },
+    {
+      "note": 69,
+      "beats": "5/4",
+      "phonemes": [
+        "JP_A"
+      ],
+      "continuation": true,
+      "mora_index": 6
+    },
+    {
+      "note": 64,
+      "beats": "1/16",
+      "phonemes": [
+        "Y"
+      ],
+      "mora_index": 7
+    },
+    {
+      "note": 67,
+      "beats": "1/480",
+      "phonemes": [
+        "Y"
+      ],
+      "continuation": true,
+      "mora_index": 7
+    },
+    {
+      "note": 67,
+      "beats": "59/480",
+      "phonemes": [
+        "JP_O"
+      ],
+      "mora_index": 7
+    },
+    {
+      "note": 69,
+      "beats": "5/16",
+      "phonemes": [
+        "JP_O"
+      ],
+      "continuation": true,
+      "mora_index": 7
+    },
+    {
+      "note": 72,
+      "beats": "31/480",
+      "phonemes": [
+        "JP_R"
+      ],
+      "mora_index": 8
+    },
+    {
+      "note": 72,
+      "beats": "209/480",
+      "phonemes": [
+        "JP_U"
+      ],
+      "mora_index": 8
+    },
+    {
+      "note": 72,
+      "beats": "1/8",
+      "phonemes": [
+        "N"
+      ],
+      "mora_index": 9
+    },
+    {
+      "note": 74,
+      "beats": "1/320",
+      "phonemes": [
+        "N"
+      ],
+      "continuation": true,
+      "mora_index": 9
+    },
+    {
+      "note": 74,
+      "beats": "119/320",
+      "phonemes": [
+        "JP_I"
+      ],
+      "mora_index": 9
+    },
+    {
+      "note": 65,
+      "beats": "1/8",
+      "phonemes": [
+        "M"
+      ],
+      "mora_index": 10
+    },
+    {
+      "note": 67,
+      "beats": "1/320",
+      "phonemes": [
+        "M"
+      ],
+      "continuation": true,
+      "mora_index": 10
+    },
+    {
+      "note": 67,
+      "beats": "59/320",
+      "phonemes": [
+        "JP_A"
+      ],
+      "mora_index": 10
+    },
+    {
+      "note": 65,
+      "beats": "3/16",
+      "phonemes": [
+        "JP_A"
+      ],
+      "continuation": true,
+      "mora_index": 10
+    },
+    {
+      "note": 65,
+      "beats": "33/320",
+      "phonemes": [
+        "G"
+      ],
+      "mora_index": 11
+    },
+    {
+      "note": 65,
+      "beats": "147/320",
+      "phonemes": [
+        "JP_I"
+      ],
+      "mora_index": 11
+    },
+    {
+      "note": 67,
+      "beats": "31/480",
+      "phonemes": [
+        "JP_R"
+      ],
+      "mora_index": 12
+    },
+    {
+      "note": 67,
+      "beats": "59/480",
+      "phonemes": [
+        "JP_E"
+      ],
+      "mora_index": 12
+    },
+    {
+      "note": 69,
+      "beats": "7/16",
+      "phonemes": [
+        "JP_E"
+      ],
+      "continuation": true,
+      "mora_index": 12
+    },
+    {
+      "note": null,
+      "beats": "5/16"
+    },
+    {
+      "note": 62,
+      "beats": "1/16",
+      "phonemes": [
+        "K"
+      ],
+      "mora_index": 13
+    },
+    {
+      "note": 60,
+      "beats": "13/320",
+      "phonemes": [
+        "K"
+      ],
+      "continuation": true,
+      "mora_index": 13
+    },
+    {
+      "note": 60,
+      "beats": "27/320",
+      "phonemes": [
+        "JP_I"
+      ],
+      "mora_index": 13
+    },
+    {
+      "note": 62,
+      "beats": "5/16",
+      "phonemes": [
+        "JP_I"
+      ],
+      "continuation": true,
+      "mora_index": 13
+    },
+    {
+      "note": 62,
+      "beats": "1/16",
+      "phonemes": [
+        "M"
+      ],
+      "mora_index": 14
+    },
+    {
+      "note": 64,
+      "beats": "21/320",
+      "phonemes": [
+        "M"
+      ],
+      "continuation": true,
+      "mora_index": 14
+    },
+    {
+      "note": 64,
+      "beats": "19/320",
+      "phonemes": [
+        "JP_I"
+      ],
+      "mora_index": 14
+    },
+    {
+      "note": 65,
+      "beats": "5/16",
+      "phonemes": [
+        "JP_I"
+      ],
+      "continuation": true,
+      "mora_index": 14
+    },
+    {
+      "note": 65,
+      "beats": "41/320",
+      "phonemes": [
+        "N"
+      ],
+      "mora_index": 15
+    },
+    {
+      "note": 65,
+      "beats": "19/320",
+      "phonemes": [
+        "JP_O"
+      ],
+      "mora_index": 15
+    },
+    {
+      "note": 67,
+      "beats": "9/16",
+      "phonemes": [
+        "JP_O"
+      ],
+      "continuation": true,
+      "mora_index": 15
+    },
+    {
+      "note": null,
+      "beats": "1/16"
+    },
+    {
+      "note": 63,
+      "beats": "1/16",
+      "phonemes": [
+        "K"
+      ],
+      "mora_index": 16
+    },
+    {
+      "note": 65,
+      "beats": "13/320",
+      "phonemes": [
+        "K"
+      ],
+      "continuation": true,
+      "mora_index": 16
+    },
+    {
+      "note": 65,
+      "beats": "27/320",
+      "phonemes": [
+        "JP_O"
+      ],
+      "mora_index": 16
+    },
+    {
+      "note": 67,
+      "beats": "1/2",
+      "phonemes": [
+        "JP_O"
+      ],
+      "continuation": true,
+      "mora_index": 16
+    },
+    {
+      "note": 69,
+      "beats": "1/2",
+      "phonemes": [
+        "JP_E"
+      ],
+      "mora_index": 17
+    },
+    {
+      "note": 67,
+      "beats": "41/320",
+      "phonemes": [
+        "M"
+      ],
+      "mora_index": 18
+    },
+    {
+      "note": 67,
+      "beats": "79/320",
+      "phonemes": [
+        "JP_O"
+      ],
+      "mora_index": 18
+    },
+    {
+      "note": 69,
+      "beats": "3/4",
+      "phonemes": [
+        "JP_O"
+      ],
+      "continuation": true,
+      "mora_index": 18
+    },
+    {
+      "note": null,
+      "beats": "3/8"
+    },
+    {
+      "note": 67,
+      "beats": "33/320",
+      "phonemes": [
+        "T"
+      ],
+      "mora_index": 19
+    },
+    {
+      "note": 67,
+      "beats": "27/320",
+      "phonemes": [
+        "JP_O"
+      ],
+      "mora_index": 19
+    },
+    {
+      "note": 69,
+      "beats": "5/16",
+      "phonemes": [
+        "JP_O"
+      ],
+      "continuation": true,
+      "mora_index": 19
+    },
+    {
+      "note": 70,
+      "beats": "33/320",
+      "phonemes": [
+        "D"
+      ],
+      "mora_index": 20
+    },
+    {
+      "note": 70,
+      "beats": "127/320",
+      "phonemes": [
+        "JP_O"
+      ],
+      "mora_index": 20
+    },
+    {
+      "note": 69,
+      "beats": "33/320",
+      "phonemes": [
+        "K"
+      ],
+      "mora_index": 21
+    },
+    {
+      "note": 69,
+      "beats": "127/320",
+      "phonemes": [
+        "JP_A"
+      ],
+      "mora_index": 21
+    },
+    {
+      "note": 65,
+      "beats": "1/8",
+      "phonemes": [
+        "N"
+      ],
+      "mora_index": 22
+    },
+    {
+      "note": 67,
+      "beats": "1/320",
+      "phonemes": [
+        "N"
+      ],
+      "continuation": true,
+      "mora_index": 22
+    },
+    {
+      "note": 67,
+      "beats": "119/320",
+      "phonemes": [
+        "JP_A"
+      ],
+      "mora_index": 22
+    },
+    {
+      "note": 65,
+      "beats": "1/2",
+      "phonemes": [
+        "JP_I"
+      ],
+      "mora_index": 23
+    },
+    {
+      "note": 65,
+      "beats": "31/480",
+      "phonemes": [
+        "Y"
+      ],
+      "mora_index": 24
+    },
+    {
+      "note": 65,
+      "beats": "269/480",
+      "phonemes": [
+        "JP_O"
+      ],
+      "mora_index": 24
+    },
+    {
+      "note": null,
+      "beats": "3/8"
+    },
+    {
+      "note": 57,
+      "beats": "1/16",
+      "phonemes": [
+        "K"
+      ],
+      "mora_index": 25
+    },
+    {
+      "note": 60,
+      "beats": "13/320",
+      "phonemes": [
+        "K"
+      ],
+      "continuation": true,
+      "mora_index": 25
+    },
+    {
+      "note": 60,
+      "beats": "27/320",
+      "phonemes": [
+        "JP_O"
+      ],
+      "mora_index": 25
+    },
+    {
+      "note": 62,
+      "beats": "5/16",
+      "phonemes": [
+        "JP_O"
+      ],
+      "continuation": true,
+      "mora_index": 25
+    },
+    {
+      "note": 63,
+      "beats": "33/320",
+      "phonemes": [
+        "K"
+      ],
+      "mora_index": 26
+    },
+    {
+      "note": 63,
+      "beats": "7/320",
+      "phonemes": [
+        "JP_O"
+      ],
+      "mora_index": 26
+    },
+    {
+      "note": 65,
+      "beats": "3/8",
+      "phonemes": [
+        "JP_O"
+      ],
+      "continuation": true,
+      "mora_index": 26
+    },
+    {
+      "note": 65,
+      "beats": "37/480",
+      "phonemes": [
+        "W"
+      ],
+      "mora_index": 27
+    },
+    {
+      "note": 65,
+      "beats": "83/480",
+      "phonemes": [
+        "JP_A"
+      ],
+      "mora_index": 27
+    },
+    {
+      "note": 67,
+      "beats": "1/2",
+      "phonemes": [
+        "JP_A"
+      ],
+      "continuation": true,
+      "mora_index": 27
+    },
+    {
+      "note": 67,
+      "beats": "3/4",
+      "phonemes": [
+        "JP_U"
+      ],
+      "mora_index": 28
+    },
+    {
+      "note": 67,
+      "beats": "33/320",
+      "phonemes": [
+        "T"
+      ],
+      "mora_index": 29
+    },
+    {
+      "note": 67,
+      "beats": "7/320",
+      "phonemes": [
+        "JP_A"
+      ],
+      "mora_index": 29
+    },
+    {
+      "note": 69,
+      "beats": "3/8",
+      "phonemes": [
+        "JP_A"
+      ],
+      "continuation": true,
+      "mora_index": 29
+    },
+    {
+      "note": 64,
+      "beats": "1/16",
+      "phonemes": [
+        "JP_A"
+      ],
+      "continuation": true,
+      "mora_index": 29
+    },
+    {
+      "note": 67,
+      "beats": "33/320",
+      "phonemes": [
+        "G"
+      ],
+      "mora_index": 30
+    },
+    {
+      "note": 67,
+      "beats": "27/320",
+      "phonemes": [
+        "JP_E"
+      ],
+      "mora_index": 30
+    },
+    {
+      "note": 69,
+      "beats": "13/16",
+      "phonemes": [
+        "JP_E"
+      ],
+      "continuation": true,
+      "mora_index": 30
+    },
+    {
+      "note": null,
+      "beats": "7/16"
+    },
+    {
+      "note": 69,
+      "beats": "1/16",
+      "phonemes": [
+        "HH"
+      ],
+      "mora_index": 31
+    },
+    {
+      "note": 67,
+      "beats": "11/120",
+      "phonemes": [
+        "HH"
+      ],
+      "continuation": true,
+      "mora_index": 31
+    },
+    {
+      "note": 67,
+      "beats": "1/30",
+      "phonemes": [
+        "JP_A"
+      ],
+      "mora_index": 31
+    },
+    {
+      "note": 69,
+      "beats": "5/16",
+      "phonemes": [
+        "JP_A"
+      ],
+      "continuation": true,
+      "mora_index": 31
+    },
+    {
+      "note": 69,
+      "beats": "1/16",
+      "phonemes": [
+        "G"
+      ],
+      "mora_index": 32
+    },
+    {
+      "note": 70,
+      "beats": "13/320",
+      "phonemes": [
+        "G"
+      ],
+      "continuation": true,
+      "mora_index": 32
+    },
+    {
+      "note": 70,
+      "beats": "27/320",
+      "phonemes": [
+        "JP_A"
+      ],
+      "mora_index": 32
+    },
+    {
+      "note": 72,
+      "beats": "5/16",
+      "phonemes": [
+        "JP_A"
+      ],
+      "continuation": true,
+      "mora_index": 32
+    },
+    {
+      "note": 72,
+      "beats": "1/8",
+      "phonemes": [
+        "N"
+      ],
+      "mora_index": 33
+    },
+    {
+      "note": 74,
+      "beats": "1/320",
+      "phonemes": [
+        "N"
+      ],
+      "continuation": true,
+      "mora_index": 33
+    },
+    {
+      "note": 74,
+      "beats": "119/320",
+      "phonemes": [
+        "JP_E"
+      ],
+      "mora_index": 33
+    },
+    {
+      "note": 67,
+      "beats": "1/16",
+      "phonemes": [
+        "N"
+      ],
+      "mora_index": 34
+    },
+    {
+      "note": 65,
+      "beats": "1/16",
+      "phonemes": [
+        "N"
+      ],
+      "continuation": true,
+      "mora_index": 34
+    },
+    {
+      "note": 67,
+      "beats": "1/320",
+      "phonemes": [
+        "N"
+      ],
+      "continuation": true,
+      "mora_index": 34
+    },
+    {
+      "note": 67,
+      "beats": "119/320",
+      "phonemes": [
+        "JP_O"
+      ],
+      "mora_index": 34
+    },
+    {
+      "note": 65,
+      "beats": "1/2",
+      "phonemes": [
+        "JP_O"
+      ],
+      "mora_index": 35
+    },
+    {
+      "note": 65,
+      "beats": "1/16",
+      "phonemes": [
+        "JP_R"
+      ],
+      "mora_index": 36
+    },
+    {
+      "note": 67,
+      "beats": "1/480",
+      "phonemes": [
+        "JP_R"
+      ],
+      "continuation": true,
+      "mora_index": 36
+    },
+    {
+      "note": 67,
+      "beats": "89/480",
+      "phonemes": [
+        "JP_I"
+      ],
+      "mora_index": 36
+    },
+    {
+      "note": 69,
+      "beats": "9/16",
+      "phonemes": [
+        "JP_I"
+      ],
+      "continuation": true,
+      "mora_index": 36
+    },
+    {
+      "note": null,
+      "beats": "3/16"
+    },
+    {
+      "note": 56,
+      "beats": "1/16",
+      "phonemes": [
+        "S"
+      ],
+      "mora_index": 37
+    },
+    {
+      "note": 60,
+      "beats": "11/120",
+      "phonemes": [
+        "S"
+      ],
+      "continuation": true,
+      "mora_index": 37
+    },
+    {
+      "note": 60,
+      "beats": "1/30",
+      "phonemes": [
+        "JP_O"
+      ],
+      "mora_index": 37
+    },
+    {
+      "note": 62,
+      "beats": "5/16",
+      "phonemes": [
+        "JP_O"
+      ],
+      "continuation": true,
+      "mora_index": 37
+    },
+    {
+      "note": 63,
+      "beats": "1/8",
+      "phonemes": [
+        "N"
+      ],
+      "mora_index": 38
+    },
+    {
+      "note": 65,
+      "beats": "1/320",
+      "phonemes": [
+        "N"
+      ],
+      "continuation": true,
+      "mora_index": 38
+    },
+    {
+      "note": 65,
+      "beats": "119/320",
+      "phonemes": [
+        "JP_O"
+      ],
+      "mora_index": 38
+    },
+    {
+      "note": 65,
+      "beats": "1/16",
+      "phonemes": [
+        "D"
+      ],
+      "mora_index": 39
+    },
+    {
+      "note": 68,
+      "beats": "13/320",
+      "phonemes": [
+        "D"
+      ],
+      "continuation": true,
+      "mora_index": 39
+    },
+    {
+      "note": 68,
+      "beats": "47/320",
+      "phonemes": [
+        "JP_A"
+      ],
+      "mora_index": 39
+    },
+    {
+      "note": 70,
+      "beats": "1/2",
+      "phonemes": [
+        "JP_A"
+      ],
+      "continuation": true,
+      "mora_index": 39
+    },
+    {
+      "note": 70,
+      "beats": "1/4",
+      "phonemes": [
+        "JP_N"
+      ],
+      "mora_index": 40
+    },
+    {
+      "note": 67,
+      "beats": "33/320",
+      "phonemes": [
+        "T"
+      ],
+      "mora_index": 41
+    },
+    {
+      "note": 67,
+      "beats": "7/320",
+      "phonemes": [
+        "JP_O"
+      ],
+      "mora_index": 41
+    },
+    {
+      "note": 69,
+      "beats": "9/16",
+      "phonemes": [
+        "JP_O"
+      ],
+      "continuation": true,
+      "mora_index": 41
+    },
+    {
+      "note": 67,
+      "beats": "5/16",
+      "phonemes": [
+        "JP_O"
+      ],
+      "continuation": true,
+      "mora_index": 41
+    },
+    {
+      "note": 65,
+      "beats": "33/320",
+      "phonemes": [
+        "D"
+      ],
+      "mora_index": 43
+    },
+    {
+      "note": 65,
+      "beats": "7/320",
+      "phonemes": [
+        "JP_A"
+      ],
+      "mora_index": 43
+    },
+    {
+      "note": 67,
+      "beats": "3/8",
+      "phonemes": [
+        "JP_A"
+      ],
+      "continuation": true,
+      "mora_index": 43
+    },
+    {
+      "note": 67,
+      "beats": "3/16",
+      "phonemes": [
+        "JP_I"
+      ],
+      "mora_index": 44
+    },
+    {
+      "note": 65,
+      "beats": "5/16",
+      "phonemes": [
+        "JP_I"
+      ],
+      "continuation": true,
+      "mora_index": 44
+    },
+    {
+      "note": 65,
+      "beats": "33/320",
+      "phonemes": [
+        "D"
+      ],
+      "mora_index": 45
+    },
+    {
+      "note": 65,
+      "beats": "287/320",
+      "phonemes": [
+        "JP_E"
+      ],
+      "mora_index": 45
+    },
+    {
+      "note": 65,
+      "beats": "1/8",
+      "phonemes": [
+        "M"
+      ],
+      "mora_index": 46
+    },
+    {
+      "note": 67,
+      "beats": "1/320",
+      "phonemes": [
+        "M"
+      ],
+      "continuation": true,
+      "mora_index": 46
+    },
+    {
+      "note": 67,
+      "beats": "119/320",
+      "phonemes": [
+        "JP_I"
+      ],
+      "mora_index": 46
+    },
+    {
+      "note": 69,
+      "beats": "1/2",
+      "phonemes": [
+        "JP_O"
+      ],
+      "mora_index": 47
+    },
+    {
+      "note": 62,
+      "beats": "31/480",
+      "phonemes": [
+        "JP_R"
+      ],
+      "mora_index": 48
+    },
+    {
+      "note": 62,
+      "beats": "29/480",
+      "phonemes": [
+        "JP_O"
+      ],
+      "mora_index": 48
+    },
+    {
+      "note": 64,
+      "beats": "3/8",
+      "phonemes": [
+        "JP_O"
+      ],
+      "continuation": true,
+      "mora_index": 48
+    },
+    {
+      "note": 60,
+      "beats": "37/240",
+      "phonemes": [
+        "SH"
+      ],
+      "mora_index": 49
+    },
+    {
+      "note": 60,
+      "beats": "83/240",
+      "phonemes": [
+        "JP_I"
+      ],
+      "mora_index": 49
+    },
+    {
+      "note": 60,
+      "beats": "33/320",
+      "phonemes": [
+        "T"
+      ],
+      "mora_index": 50
+    },
+    {
+      "note": 60,
+      "beats": "7/320",
+      "phonemes": [
+        "JP_E"
+      ],
+      "mora_index": 50
+    },
+    {
+      "note": 62,
+      "beats": "3/4",
+      "phonemes": [
+        "JP_E"
+      ],
+      "continuation": true,
+      "mora_index": 50
+    },
+    {
+      "note": 62,
+      "beats": "1/8",
+      "phonemes": [
+        "S"
+      ],
+      "mora_index": 51
+    },
+    {
+      "note": 56,
+      "beats": "7/240",
+      "phonemes": [
+        "S"
+      ],
+      "continuation": true,
+      "mora_index": 51
+    },
+    {
+      "note": 56,
+      "beats": "1/30",
+      "phonemes": [
+        "JP_A"
+      ],
+      "mora_index": 51
+    },
+    {
+      "note": 60,
+      "beats": "1/8",
+      "phonemes": [
+        "JP_A"
+      ],
+      "continuation": true,
+      "mora_index": 51
+    },
+    {
+      "note": 62,
+      "beats": "5/16",
+      "phonemes": [
+        "JP_A"
+      ],
+      "continuation": true,
+      "mora_index": 51
+    },
+    {
+      "note": 62,
+      "beats": "1/8",
+      "phonemes": [
+        "JP_N"
+      ],
+      "mora_index": 52
+    },
+    {
+      "note": 65,
+      "beats": "3/8",
+      "phonemes": [
+        "JP_N"
+      ],
+      "continuation": true,
+      "mora_index": 52
+    },
+    {
+      "note": 65,
+      "beats": "37/240",
+      "phonemes": [
+        "Z"
+      ],
+      "mora_index": 53
+    },
+    {
+      "note": 65,
+      "beats": "1/30",
+      "phonemes": [
+        "JP_E"
+      ],
+      "mora_index": 53
+    },
+    {
+      "note": 67,
+      "beats": "5/16",
+      "phonemes": [
+        "JP_E"
+      ],
+      "continuation": true,
+      "mora_index": 53
+    },
+    {
+      "note": 67,
+      "beats": "1/4",
+      "phonemes": [
+        "JP_N"
+      ],
+      "mora_index": 54
+    },
+    {
+      "note": 65,
+      "beats": "37/240",
+      "phonemes": [
+        "S"
+      ],
+      "mora_index": 55
+    },
+    {
+      "note": 65,
+      "beats": "1/30",
+      "phonemes": [
+        "JP_E"
+      ],
+      "mora_index": 55
+    },
+    {
+      "note": 67,
+      "beats": "9/16",
+      "phonemes": [
+        "JP_E"
+      ],
+      "continuation": true,
+      "mora_index": 55
+    },
+    {
+      "note": 67,
+      "beats": "33/320",
+      "phonemes": [
+        "K"
+      ],
+      "mora_index": 56
+    },
+    {
+      "note": 67,
+      "beats": "7/320",
+      "phonemes": [
+        "JP_A"
+      ],
+      "mora_index": 56
+    },
+    {
+      "note": 69,
+      "beats": "3/8",
+      "phonemes": [
+        "JP_A"
+      ],
+      "continuation": true,
+      "mora_index": 56
+    },
+    {
+      "note": 65,
+      "beats": "1/16",
+      "phonemes": [
+        "JP_A"
+      ],
+      "continuation": true,
+      "mora_index": 56
+    },
+    {
+      "note": 67,
+      "beats": "3/16",
+      "phonemes": [
+        "JP_A"
+      ],
+      "continuation": true,
+      "mora_index": 56
+    },
+    {
+      "note": 69,
+      "beats": "13/16",
+      "phonemes": [
+        "JP_I"
+      ],
+      "mora_index": 57
+    },
+    {
+      "note": null,
+      "beats": "7/16"
+    },
+    {
+      "note": 65,
+      "beats": "1/16",
+      "phonemes": [
+        "T"
+      ],
+      "mora_index": 58
+    },
+    {
+      "note": 67,
+      "beats": "13/320",
+      "phonemes": [
+        "T"
+      ],
+      "continuation": true,
+      "mora_index": 58
+    },
+    {
+      "note": 67,
+      "beats": "27/320",
+      "phonemes": [
+        "JP_O"
+      ],
+      "mora_index": 58
+    },
+    {
+      "note": 69,
+      "beats": "5/16",
+      "phonemes": [
+        "JP_O"
+      ],
+      "continuation": true,
+      "mora_index": 58
+    },
+    {
+      "note": 70,
+      "beats": "33/320",
+      "phonemes": [
+        "K"
+      ],
+      "mora_index": 59
+    },
+    {
+      "note": 70,
+      "beats": "7/320",
+      "phonemes": [
+        "JP_O"
+      ],
+      "mora_index": 59
+    },
+    {
+      "note": 72,
+      "beats": "3/8",
+      "phonemes": [
+        "JP_O"
+      ],
+      "continuation": true,
+      "mora_index": 59
+    },
+    {
+      "note": 74,
+      "beats": "31/480",
+      "phonemes": [
+        "Y"
+      ],
+      "mora_index": 60
+    },
+    {
+      "note": 74,
+      "beats": "209/480",
+      "phonemes": [
+        "JP_O"
+      ],
+      "mora_index": 60
+    },
+    {
+      "note": 65,
+      "beats": "1/8",
+      "phonemes": [
+        "N"
+      ],
+      "mora_index": 61
+    },
+    {
+      "note": 67,
+      "beats": "1/320",
+      "phonemes": [
+        "N"
+      ],
+      "continuation": true,
+      "mora_index": 61
+    },
+    {
+      "note": 67,
+      "beats": "59/320",
+      "phonemes": [
+        "JP_O"
+      ],
+      "mora_index": 61
+    },
+    {
+      "note": 65,
+      "beats": "3/16",
+      "phonemes": [
+        "JP_O"
+      ],
+      "continuation": true,
+      "mora_index": 61
+    },
+    {
+      "note": 65,
+      "beats": "31/480",
+      "phonemes": [
+        "Y"
+      ],
+      "mora_index": 62
+    },
+    {
+      "note": 65,
+      "beats": "209/480",
+      "phonemes": [
+        "JP_A"
+      ],
+      "mora_index": 62
+    },
+    {
+      "note": 65,
+      "beats": "1/16",
+      "phonemes": [
+        "M"
+      ],
+      "mora_index": 63
+    },
+    {
+      "note": 67,
+      "beats": "21/320",
+      "phonemes": [
+        "M"
+      ],
+      "continuation": true,
+      "mora_index": 63
+    },
+    {
+      "note": 67,
+      "beats": "19/320",
+      "phonemes": [
+        "JP_I"
+      ],
+      "mora_index": 63
+    },
+    {
+      "note": 69,
+      "beats": "13/16",
+      "phonemes": [
+        "JP_I"
+      ],
+      "continuation": true,
+      "mora_index": 63
+    },
+    {
+      "note": 58,
+      "beats": "1/16",
+      "phonemes": [
+        "N"
+      ],
+      "mora_index": 64
+    },
+    {
+      "note": 60,
+      "beats": "21/320",
+      "phonemes": [
+        "N"
+      ],
+      "continuation": true,
+      "mora_index": 64
+    },
+    {
+      "note": 60,
+      "beats": "19/320",
+      "phonemes": [
+        "JP_A"
+      ],
+      "mora_index": 64
+    },
+    {
+      "note": 62,
+      "beats": "5/16",
+      "phonemes": [
+        "JP_A"
+      ],
+      "continuation": true,
+      "mora_index": 64
+    },
+    {
+      "note": 63,
+      "beats": "33/320",
+      "phonemes": [
+        "G"
+      ],
+      "mora_index": 65
+    },
+    {
+      "note": 63,
+      "beats": "7/320",
+      "phonemes": [
+        "JP_E"
+      ],
+      "mora_index": 65
+    },
+    {
+      "note": 65,
+      "beats": "3/8",
+      "phonemes": [
+        "JP_E"
+      ],
+      "continuation": true,
+      "mora_index": 65
+    },
+    {
+      "note": 65,
+      "beats": "33/320",
+      "phonemes": [
+        "K"
+      ],
+      "mora_index": 66
+    },
+    {
+      "note": 65,
+      "beats": "27/320",
+      "phonemes": [
+        "JP_U"
+      ],
+      "mora_index": 66
+    },
+    {
+      "note": 67,
+      "beats": "9/16",
+      "phonemes": [
+        "JP_U"
+      ],
+      "continuation": true,
+      "mora_index": 66
+    },
+    {
+      "note": 65,
+      "beats": "3/16",
+      "phonemes": [
+        "JP_U"
+      ],
+      "continuation": true,
+      "mora_index": 66
+    },
+    {
+      "note": 67,
+      "beats": "9/16",
+      "phonemes": [
+        "JP_U"
+      ],
+      "mora_index": 67
+    },
+    {
+      "note": 67,
+      "beats": "33/320",
+      "phonemes": [
+        "T"
+      ],
+      "mora_index": 68
+    },
+    {
+      "note": 67,
+      "beats": "7/320",
+      "phonemes": [
+        "JP_A"
+      ],
+      "mora_index": 68
+    },
+    {
+      "note": 69,
+      "beats": "3/8",
+      "phonemes": [
+        "JP_A"
+      ],
+      "continuation": true,
+      "mora_index": 68
+    },
+    {
+      "note": 65,
+      "beats": "1/16",
+      "phonemes": [
+        "M"
+      ],
+      "mora_index": 69
+    },
+    {
+      "note": 67,
+      "beats": "21/320",
+      "phonemes": [
+        "M"
+      ],
+      "continuation": true,
+      "mora_index": 69
+    },
+    {
+      "note": 67,
+      "beats": "39/320",
+      "phonemes": [
+        "JP_O"
+      ],
+      "mora_index": 69
+    },
+    {
+      "note": 69,
+      "beats": "13/16",
+      "phonemes": [
+        "JP_O"
+      ],
+      "continuation": true,
+      "mora_index": 69
+    },
+    {
+      "note": null,
+      "beats": "7/16"
+    },
+    {
+      "note": 69,
+      "beats": "1/16",
+      "phonemes": [
+        "K"
+      ],
+      "mora_index": 70
+    },
+    {
+      "note": 67,
+      "beats": "13/320",
+      "phonemes": [
+        "K"
+      ],
+      "continuation": true,
+      "mora_index": 70
+    },
+    {
+      "note": 67,
+      "beats": "27/320",
+      "phonemes": [
+        "JP_I"
+      ],
+      "mora_index": 70
+    },
+    {
+      "note": 69,
+      "beats": "5/16",
+      "phonemes": [
+        "JP_I"
+      ],
+      "continuation": true,
+      "mora_index": 70
+    },
+    {
+      "note": 69,
+      "beats": "1/16",
+      "phonemes": [
+        "K"
+      ],
+      "mora_index": 71
+    },
+    {
+      "note": 68,
+      "beats": "13/320",
+      "phonemes": [
+        "K"
+      ],
+      "continuation": true,
+      "mora_index": 71
+    },
+    {
+      "note": 68,
+      "beats": "27/320",
+      "phonemes": [
+        "JP_O"
+      ],
+      "mora_index": 71
+    },
+    {
+      "note": 70,
+      "beats": "5/16",
+      "phonemes": [
+        "JP_O"
+      ],
+      "continuation": true,
+      "mora_index": 71
+    },
+    {
+      "note": 69,
+      "beats": "1/2",
+      "phonemes": [
+        "JP_E"
+      ],
+      "mora_index": 72
+    },
+    {
+      "note": 65,
+      "beats": "1/8",
+      "phonemes": [
+        "N"
+      ],
+      "mora_index": 73
+    },
+    {
+      "note": 67,
+      "beats": "1/320",
+      "phonemes": [
+        "N"
+      ],
+      "continuation": true,
+      "mora_index": 73
+    },
+    {
+      "note": 67,
+      "beats": "59/320",
+      "phonemes": [
+        "JP_A"
+      ],
+      "mora_index": 73
+    },
+    {
+      "note": 65,
+      "beats": "3/16",
+      "phonemes": [
+        "JP_A"
+      ],
+      "continuation": true,
+      "mora_index": 73
+    },
+    {
+      "note": 65,
+      "beats": "1/2",
+      "phonemes": [
+        "JP_I"
+      ],
+      "mora_index": 74
+    },
+    {
+      "note": 65,
+      "beats": "31/480",
+      "phonemes": [
+        "Y"
+      ],
+      "mora_index": 75
+    },
+    {
+      "note": 65,
+      "beats": "269/480",
+      "phonemes": [
+        "JP_O"
+      ],
+      "mora_index": 75
+    },
+    {
+      "note": null,
+      "beats": "3/8"
+    },
+    {
+      "note": 58,
+      "beats": "1/16",
+      "phonemes": [
+        "S"
+      ],
+      "mora_index": 76
+    },
+    {
+      "note": 60,
+      "beats": "11/120",
+      "phonemes": [
+        "S"
+      ],
+      "continuation": true,
+      "mora_index": 76
+    },
+    {
+      "note": 60,
+      "beats": "1/30",
+      "phonemes": [
+        "JP_E"
+      ],
+      "mora_index": 76
+    },
+    {
+      "note": 62,
+      "beats": "5/16",
+      "phonemes": [
+        "JP_E"
+      ],
+      "continuation": true,
+      "mora_index": 76
+    },
+    {
+      "note": 65,
+      "beats": "1/2",
+      "phonemes": [
+        "JP_I"
+      ],
+      "mora_index": 77
+    },
+    {
+      "note": 65,
+      "beats": "31/480",
+      "phonemes": [
+        "JP_R"
+      ],
+      "mora_index": 78
+    },
+    {
+      "note": 65,
+      "beats": "59/480",
+      "phonemes": [
+        "JP_A"
+      ],
+      "mora_index": 78
+    },
+    {
+      "note": 67,
+      "beats": "5/16",
+      "phonemes": [
+        "JP_A"
+      ],
+      "continuation": true,
+      "mora_index": 78
+    },
+    {
+      "note": 67,
+      "beats": "1/4",
+      "phonemes": [
+        "JP_N"
+      ],
+      "mora_index": 79
+    },
+    {
+      "note": 67,
+      "beats": "41/320",
+      "phonemes": [
+        "N"
+      ],
+      "mora_index": 80
+    },
+    {
+      "note": 67,
+      "beats": "199/320",
+      "phonemes": [
+        "JP_O"
+      ],
+      "mora_index": 80
+    },
+    {
+      "note": 67,
+      "beats": "1/8",
+      "phonemes": [
+        "S"
+      ],
+      "mora_index": 81
+    },
+    {
+      "note": 69,
+      "beats": "7/240",
+      "phonemes": [
+        "S"
+      ],
+      "continuation": true,
+      "mora_index": 81
+    },
+    {
+      "note": 69,
+      "beats": "83/240",
+      "phonemes": [
+        "JP_O"
+      ],
+      "mora_index": 81
+    },
+    {
+      "note": 67,
+      "beats": "31/480",
+      "phonemes": [
+        "JP_R"
+      ],
+      "mora_index": 82
+    },
+    {
+      "note": 67,
+      "beats": "59/480",
+      "phonemes": [
+        "JP_A"
+      ],
+      "mora_index": 82
+    },
+    {
+      "note": 69,
+      "beats": "7/8",
+      "phonemes": [
+        "JP_A"
+      ],
+      "continuation": true,
+      "mora_index": 82
+    },
+    {
+      "note": null,
+      "beats": "7/16"
+    },
+    {
+      "note": 62,
+      "beats": "1/16",
+      "phonemes": [
+        "HH"
+      ],
+      "mora_index": 83
+    },
+    {
+      "note": 67,
+      "beats": "11/120",
+      "phonemes": [
+        "HH"
+      ],
+      "continuation": true,
+      "mora_index": 83
+    },
+    {
+      "note": 67,
+      "beats": "1/30",
+      "phonemes": [
+        "JP_A"
+      ],
+      "mora_index": 83
+    },
+    {
+      "note": 69,
+      "beats": "5/16",
+      "phonemes": [
+        "JP_A"
+      ],
+      "continuation": true,
+      "mora_index": 83
+    },
+    {
+      "note": 70,
+      "beats": "31/480",
+      "phonemes": [
+        "JP_R"
+      ],
+      "mora_index": 84
+    },
+    {
+      "note": 70,
+      "beats": "29/480",
+      "phonemes": [
+        "JP_U"
+      ],
+      "mora_index": 84
+    },
+    {
+      "note": 72,
+      "beats": "3/8",
+      "phonemes": [
+        "JP_U"
+      ],
+      "continuation": true,
+      "mora_index": 84
+    },
+    {
+      "note": 72,
+      "beats": "33/320",
+      "phonemes": [
+        "K"
+      ],
+      "mora_index": 85
+    },
+    {
+      "note": 72,
+      "beats": "7/320",
+      "phonemes": [
+        "JP_A"
+      ],
+      "mora_index": 85
+    },
+    {
+      "note": 74,
+      "beats": "3/8",
+      "phonemes": [
+        "JP_A"
+      ],
+      "continuation": true,
+      "mora_index": 85
+    },
+    {
+      "note": 65,
+      "beats": "33/320",
+      "phonemes": [
+        "K"
+      ],
+      "mora_index": 86
+    },
+    {
+      "note": 65,
+      "beats": "7/320",
+      "phonemes": [
+        "JP_A"
+      ],
+      "mora_index": 86
+    },
+    {
+      "note": 67,
+      "beats": "3/16",
+      "phonemes": [
+        "JP_A"
+      ],
+      "continuation": true,
+      "mora_index": 86
+    },
+    {
+      "note": 65,
+      "beats": "3/16",
+      "phonemes": [
+        "JP_A"
+      ],
+      "continuation": true,
+      "mora_index": 86
+    },
+    {
+      "note": 65,
+      "beats": "41/320",
+      "phonemes": [
+        "N"
+      ],
+      "mora_index": 87
+    },
+    {
+      "note": 65,
+      "beats": "119/320",
+      "phonemes": [
+        "JP_A"
+      ],
+      "mora_index": 87
+    },
+    {
+      "note": 65,
+      "beats": "1/16",
+      "phonemes": [
+        "T"
+      ],
+      "mora_index": 88
+    },
+    {
+      "note": 67,
+      "beats": "13/320",
+      "phonemes": [
+        "T"
+      ],
+      "continuation": true,
+      "mora_index": 88
+    },
+    {
+      "note": 67,
+      "beats": "47/320",
+      "phonemes": [
+        "JP_A"
+      ],
+      "mora_index": 88
+    },
+    {
+      "note": 69,
+      "beats": "7/16",
+      "phonemes": [
+        "JP_A"
+      ],
+      "continuation": true,
+      "mora_index": 88
+    },
+    {
+      "note": null,
+      "beats": "5/16"
+    },
+    {
+      "note": 57,
+      "beats": "1/16",
+      "phonemes": [
+        "S"
+      ],
+      "mora_index": 89
+    },
+    {
+      "note": 60,
+      "beats": "11/120",
+      "phonemes": [
+        "S"
+      ],
+      "continuation": true,
+      "mora_index": 89
+    },
+    {
+      "note": 60,
+      "beats": "1/30",
+      "phonemes": [
+        "JP_O"
+      ],
+      "mora_index": 89
+    },
+    {
+      "note": 62,
+      "beats": "5/16",
+      "phonemes": [
+        "JP_O"
+      ],
+      "continuation": true,
+      "mora_index": 89
+    },
+    {
+      "note": 63,
+      "beats": "1/8",
+      "phonemes": [
+        "N"
+      ],
+      "mora_index": 90
+    },
+    {
+      "note": 65,
+      "beats": "1/320",
+      "phonemes": [
+        "N"
+      ],
+      "continuation": true,
+      "mora_index": 90
+    },
+    {
+      "note": 65,
+      "beats": "119/320",
+      "phonemes": [
+        "JP_O"
+      ],
+      "mora_index": 90
+    },
+    {
+      "note": 65,
+      "beats": "1/16",
+      "phonemes": [
+        "K"
+      ],
+      "mora_index": 91
+    },
+    {
+      "note": 68,
+      "beats": "13/320",
+      "phonemes": [
+        "K"
+      ],
+      "continuation": true,
+      "mora_index": 91
+    },
+    {
+      "note": 68,
+      "beats": "47/320",
+      "phonemes": [
+        "JP_O"
+      ],
+      "mora_index": 91
+    },
+    {
+      "note": 70,
+      "beats": "3/4",
+      "phonemes": [
+        "JP_O"
+      ],
+      "continuation": true,
+      "mora_index": 91
+    },
+    {
+      "note": 67,
+      "beats": "37/240",
+      "phonemes": [
+        "S"
+      ],
+      "mora_index": 93
+    },
+    {
+      "note": 67,
+      "beats": "1/30",
+      "phonemes": [
+        "JP_E"
+      ],
+      "mora_index": 93
+    },
+    {
+      "note": 69,
+      "beats": "3/16",
+      "phonemes": [
+        "JP_E"
+      ],
+      "continuation": true,
+      "mora_index": 93
+    },
+    {
+      "note": 70,
+      "beats": "3/16",
+      "phonemes": [
+        "JP_E"
+      ],
+      "continuation": true,
+      "mora_index": 93
+    },
+    {
+      "note": 69,
+      "beats": "3/16",
+      "phonemes": [
+        "JP_E"
+      ],
+      "continuation": true,
+      "mora_index": 93
+    },
+    {
+      "note": 69,
+      "beats": "1/16",
+      "phonemes": [
+        "JP_N"
+      ],
+      "mora_index": 94
+    },
+    {
+      "note": 71,
+      "beats": "3/16",
+      "phonemes": [
+        "JP_N"
+      ],
+      "continuation": true,
+      "mora_index": 94
+    },
+    {
+      "note": 65,
+      "beats": "37/240",
+      "phonemes": [
+        "JH"
+      ],
+      "mora_index": 95
+    },
+    {
+      "note": 65,
+      "beats": "23/240",
+      "phonemes": [
+        "JP_U"
+      ],
+      "mora_index": 95
+    },
+    {
+      "note": 67,
+      "beats": "7/16",
+      "phonemes": [
+        "JP_U"
+      ],
+      "continuation": true,
+      "mora_index": 95
+    },
+    {
+      "note": 65,
+      "beats": "5/16",
+      "phonemes": [
+        "JP_U"
+      ],
+      "continuation": true,
+      "mora_index": 95
+    },
+    {
+      "note": 65,
+      "beats": "33/320",
+      "phonemes": [
+        "D"
+      ],
+      "mora_index": 97
+    },
+    {
+      "note": 65,
+      "beats": "287/320",
+      "phonemes": [
+        "JP_E"
+      ],
+      "mora_index": 97
+    },
+    {
+      "note": 67,
+      "beats": "5/16",
+      "phonemes": [
+        "JP_U"
+      ],
+      "mora_index": 98
+    },
+    {
+      "note": 65,
+      "beats": "3/16",
+      "phonemes": [
+        "JP_U"
+      ],
+      "continuation": true,
+      "mora_index": 98
+    },
+    {
+      "note": 65,
+      "beats": "37/240",
+      "phonemes": [
+        "CH"
+      ],
+      "mora_index": 99
+    },
+    {
+      "note": 65,
+      "beats": "83/240",
+      "phonemes": [
+        "JP_I"
+      ],
+      "mora_index": 99
+    },
+    {
+      "note": 65,
+      "beats": "1/16",
+      "phonemes": [
+        "N"
+      ],
+      "mora_index": 100
+    },
+    {
+      "note": 67,
+      "beats": "21/320",
+      "phonemes": [
+        "N"
+      ],
+      "continuation": true,
+      "mora_index": 100
+    },
+    {
+      "note": 67,
+      "beats": "19/320",
+      "phonemes": [
+        "JP_U"
+      ],
+      "mora_index": 100
+    },
+    {
+      "note": 69,
+      "beats": "5/16",
+      "phonemes": [
+        "JP_U"
+      ],
+      "continuation": true,
+      "mora_index": 100
+    },
+    {
+      "note": 72,
+      "beats": "1/2",
+      "phonemes": [
+        "JP_I"
+      ],
+      "mora_index": 101
+    },
+    {
+      "note": 67,
+      "beats": "1/16",
+      "phonemes": [
+        "JP_I"
+      ],
+      "continuation": true,
+      "mora_index": 101
+    },
+    {
+      "note": 72,
+      "beats": "33/320",
+      "phonemes": [
+        "T"
+      ],
+      "mora_index": 102
+    },
+    {
+      "note": 72,
+      "beats": "27/320",
+      "phonemes": [
+        "JP_E"
+      ],
+      "mora_index": 102
+    },
+    {
+      "note": 74,
+      "beats": "31/16",
+      "phonemes": [
+        "JP_E"
+      ],
+      "continuation": true,
+      "mora_index": 102
+    }
+  ]
+}

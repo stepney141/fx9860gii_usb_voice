@@ -1,0 +1,32 @@
+{
+  "title": "Original Japanese phoneme diagnostic; not a rendition of an existing song",
+  "tempo_bpm": 120,
+  "ticks_per_quarter": 480,
+  "tail_beats": 1,
+  "voice": [
+    {"note": "A3", "beats": 1, "kana": "あ"},
+    {"note": "A3", "beats": 1, "kana": "い"},
+    {"note": "A3", "beats": 1, "kana": "う"},
+    {"note": "A3", "beats": 1, "kana": "え"},
+    {"note": "A3", "beats": 1, "kana": "お"},
+    {"note": null, "beats": 1},
+    {"note": "A3", "beats": 1, "kana": "あ"},
+    {"note": "C4", "beats": 1, "kana": "あ"},
+    {"note": "E4", "beats": 1, "kana": "あ"},
+    {"note": null, "beats": 1},
+    {"note": "A3", "beats": 1, "kana": "か"},
+    {"note": "A3", "beats": 2, "kana": "ー"},
+    {"note": null, "beats": 1},
+    {"note": "A3", "beats": 1, "kana": "きゃ"},
+    {"note": "A3", "beats": 1, "kana": "にゃ"},
+    {"note": "A3", "beats": 1, "kana": "ら"},
+    {"note": "A3", "beats": 1, "kana": "ん"},
+    {"note": null, "beats": 1},
+    {"note": "A3", "beats": 1, "kana": "た"},
+    {"note": "A3", "beats": 1, "kana": "っ"},
+    {"note": "A3", "beats": 1, "kana": "た"},
+    {"note": null, "beats": 1},
+    {"note": "A3", "beats": 1, "kana": "う"},
+    {"note": "C4", "beats": 1, "kana": "ー"}
+  ]
+}

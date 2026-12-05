@@ -1,0 +1,694 @@
+{
+  "title": "Daisy Bell (chorus)",
+  "composer": "Harry Dacre",
+  "tempo_bpm": 170,
+  "ticks_per_quarter": 480,
+  "tail_beats": "1",
+  "voice": [
+    {
+      "note": "D4",
+      "beats": "3",
+      "text": "Dai",
+      "phonemes": [
+        "D",
+        "EY"
+      ]
+    },
+    {
+      "note": "B3",
+      "beats": "3",
+      "text": "sy,",
+      "phonemes": [
+        "Z",
+        "IY"
+      ]
+    },
+    {
+      "note": "G3",
+      "beats": "3",
+      "text": "Dai",
+      "phonemes": [
+        "D",
+        "EY"
+      ]
+    },
+    {
+      "note": "D3",
+      "beats": "2",
+      "text": "sy,",
+      "phonemes": [
+        "Z",
+        "IY"
+      ]
+    },
+    {
+      "note": null,
+      "beats": "1",
+      "text": "",
+      "phonemes": []
+    },
+    {
+      "note": "E3",
+      "beats": "1",
+      "text": "Give",
+      "phonemes": [
+        "G",
+        "IH",
+        "V"
+      ]
+    },
+    {
+      "note": "F#3",
+      "beats": "1",
+      "text": "me",
+      "phonemes": [
+        "M",
+        "IY"
+      ]
+    },
+    {
+      "note": "G3",
+      "beats": "1",
+      "text": "your",
+      "phonemes": [
+        "Y",
+        "AO",
+        "R"
+      ]
+    },
+    {
+      "note": "E3",
+      "beats": "2",
+      "text": "an",
+      "phonemes": [
+        "AE",
+        "N"
+      ]
+    },
+    {
+      "note": "G3",
+      "beats": "1",
+      "text": "swer,",
+      "phonemes": [
+        "S",
+        "ER"
+      ]
+    },
+    {
+      "note": "D3",
+      "beats": "5",
+      "text": "do!",
+      "phonemes": [
+        "D",
+        "UW"
+      ]
+    },
+    {
+      "note": null,
+      "beats": "1",
+      "text": "",
+      "phonemes": []
+    },
+    {
+      "note": "A3",
+      "beats": "3",
+      "text": "I'm",
+      "phonemes": [
+        "AY",
+        "M"
+      ]
+    },
+    {
+      "note": "D4",
+      "beats": "3",
+      "text": "half",
+      "phonemes": [
+        "HH",
+        "AE",
+        "F"
+      ]
+    },
+    {
+      "note": "B3",
+      "beats": "3",
+      "text": "cra",
+      "phonemes": [
+        "K",
+        "R",
+        "EY"
+      ]
+    },
+    {
+      "note": "G3",
+      "beats": "2",
+      "text": "zy,",
+      "phonemes": [
+        "Z",
+        "IY"
+      ]
+    },
+    {
+      "note": null,
+      "beats": "1",
+      "text": "",
+      "phonemes": []
+    },
+    {
+      "note": "E3",
+      "beats": "1",
+      "text": "All",
+      "phonemes": [
+        "AO",
+        "L"
+      ]
+    },
+    {
+      "note": "F#3",
+      "beats": "1",
+      "text": "for",
+      "phonemes": [
+        "F",
+        "AO",
+        "R"
+      ]
+    },
+    {
+      "note": "G3",
+      "beats": "1",
+      "text": "the",
+      "phonemes": [
+        "DH",
+        "AH"
+      ]
+    },
+    {
+      "note": "A3",
+      "beats": "2",
+      "text": "love",
+      "phonemes": [
+        "L",
+        "AH",
+        "V"
+      ]
+    },
+    {
+      "note": "B3",
+      "beats": "1",
+      "text": "of",
+      "phonemes": [
+        "AH",
+        "V"
+      ]
+    },
+    {
+      "note": "A3",
+      "beats": "4",
+      "text": "you!",
+      "phonemes": [
+        "Y",
+        "UW"
+      ]
+    },
+    {
+      "note": null,
+      "beats": "1",
+      "text": "",
+      "phonemes": []
+    },
+    {
+      "note": "B3",
+      "beats": "1",
+      "text": "It",
+      "phonemes": [
+        "IH",
+        "T"
+      ]
+    },
+    {
+      "note": "C4",
+      "beats": "1",
+      "text": "won't",
+      "phonemes": [
+        "W",
+        "OW",
+        "N",
+        "T"
+      ]
+    },
+    {
+      "note": "B3",
+      "beats": "1",
+      "text": "be",
+      "phonemes": [
+        "B",
+        "IY"
+      ]
+    },
+    {
+      "note": "A3",
+      "beats": "1",
+      "text": "a",
+      "phonemes": [
+        "AH"
+      ]
+    },
+    {
+      "note": "D4",
+      "beats": "2",
+      "text": "styl",
+      "phonemes": [
+        "S",
+        "T",
+        "AY",
+        "L"
+      ]
+    },
+    {
+      "note": "B3",
+      "beats": "1",
+      "text": "ish",
+      "phonemes": [
+        "IH",
+        "SH"
+      ]
+    },
+    {
+      "note": "A3",
+      "beats": "1",
+      "text": "mar",
+      "phonemes": [
+        "M",
+        "AE",
+        "R"
+      ]
+    },
+    {
+      "note": "G3",
+      "beats": "4",
+      "text": "riage,",
+      "phonemes": [
+        "IH",
+        "JH"
+      ]
+    },
+    {
+      "note": "A3",
+      "beats": "1",
+      "text": "I",
+      "phonemes": [
+        "AY"
+      ]
+    },
+    {
+      "note": "B3",
+      "beats": "2",
+      "text": "can't",
+      "phonemes": [
+        "K",
+        "AE",
+        "N",
+        "T"
+      ]
+    },
+    {
+      "note": "G3",
+      "beats": "1",
+      "text": "af",
+      "phonemes": [
+        "AH"
+      ]
+    },
+    {
+      "note": "E3",
+      "beats": "2",
+      "text": "ford",
+      "phonemes": [
+        "F",
+        "AO",
+        "R",
+        "D"
+      ]
+    },
+    {
+      "note": "G3",
+      "beats": "1",
+      "text": "a",
+      "phonemes": [
+        "AH"
+      ]
+    },
+    {
+      "note": "E3",
+      "beats": "1",
+      "text": "car",
+      "phonemes": [
+        "K",
+        "AE",
+        "R"
+      ]
+    },
+    {
+      "note": "D3",
+      "beats": "3",
+      "text": "riage,",
+      "phonemes": [
+        "IH",
+        "JH"
+      ]
+    },
+    {
+      "note": null,
+      "beats": "1",
+      "text": "",
+      "phonemes": []
+    },
+    {
+      "note": "D3",
+      "beats": "1",
+      "text": "But",
+      "phonemes": [
+        "B",
+        "AH",
+        "T"
+      ]
+    },
+    {
+      "note": "G3",
+      "beats": "2",
+      "text": "you'll",
+      "phonemes": [
+        "Y",
+        "UW",
+        "L"
+      ]
+    },
+    {
+      "note": "B3",
+      "beats": "1",
+      "text": "look",
+      "phonemes": [
+        "L",
+        "UH",
+        "K"
+      ]
+    },
+    {
+      "note": "A3",
+      "beats": "1",
+      "text": "sweet",
+      "phonemes": [
+        "S",
+        "W",
+        "IY",
+        "T"
+      ]
+    },
+    {
+      "note": null,
+      "beats": "2",
+      "text": "",
+      "phonemes": []
+    },
+    {
+      "note": "G3",
+      "beats": "2",
+      "text": "On",
+      "phonemes": [
+        "AA",
+        "N"
+      ]
+    },
+    {
+      "note": "B3",
+      "beats": "1",
+      "text": "the",
+      "phonemes": [
+        "DH",
+        "AH"
+      ]
+    },
+    {
+      "note": "A3",
+      "beats": "1",
+      "text": "seat",
+      "phonemes": [
+        "S",
+        "IY",
+        "T"
+      ]
+    },
+    {
+      "note": null,
+      "beats": "1",
+      "text": "",
+      "phonemes": []
+    },
+    {
+      "note": "B3",
+      "beats": "1/2",
+      "text": "Of",
+      "phonemes": [
+        "AH",
+        "V"
+      ]
+    },
+    {
+      "note": "C4",
+      "beats": "1/2",
+      "text": "a",
+      "phonemes": [
+        "AH"
+      ]
+    },
+    {
+      "note": "D4",
+      "beats": "1",
+      "text": "bi",
+      "phonemes": [
+        "B",
+        "AY"
+      ]
+    },
+    {
+      "note": "B3",
+      "beats": "1",
+      "text": "cy",
+      "phonemes": [
+        "S",
+        "IH"
+      ]
+    },
+    {
+      "note": "G3",
+      "beats": "1",
+      "text": "cle",
+      "phonemes": [
+        "K",
+        "AH",
+        "L"
+      ]
+    },
+    {
+      "note": "A3",
+      "beats": "2",
+      "text": "built",
+      "phonemes": [
+        "B",
+        "IH",
+        "L",
+        "T"
+      ]
+    },
+    {
+      "note": "D3",
+      "beats": "1",
+      "text": "for",
+      "phonemes": [
+        "F",
+        "AO",
+        "R"
+      ]
+    },
+    {
+      "note": "G3",
+      "beats": "4",
+      "text": "two!",
+      "phonemes": [
+        "T",
+        "UW"
+      ]
+    },
+    {
+      "note": null,
+      "beats": "2",
+      "text": "",
+      "phonemes": []
+    }
+  ],
+  "accompaniment": {
+    "beats_per_bar": 3,
+    "velocity": 50,
+    "bars": [
+      [
+        "G2",
+        "B2",
+        "D3"
+      ],
+      [
+        "G2",
+        "B2",
+        "D3"
+      ],
+      [
+        "G2",
+        "B2",
+        "D3"
+      ],
+      [
+        "G2",
+        "B2",
+        "D3"
+      ],
+      [
+        "C2",
+        "E2",
+        "G2"
+      ],
+      [
+        "C2",
+        "E2",
+        "G2"
+      ],
+      [
+        "G2",
+        "B2",
+        "D3"
+      ],
+      [
+        "G2",
+        "B2",
+        "D3"
+      ],
+      [
+        "D2",
+        "F#2",
+        "A2"
+      ],
+      [
+        "D2",
+        "F#2",
+        "A2"
+      ],
+      [
+        "G2",
+        "B2",
+        "D3"
+      ],
+      [
+        "G2",
+        "B2",
+        "D3"
+      ],
+      [
+        "A2",
+        "C#3",
+        "G3"
+      ],
+      [
+        "A2",
+        "C#3",
+        "G3"
+      ],
+      [
+        "D2",
+        "F#2",
+        "A2"
+      ],
+      [
+        "D2",
+        "F#2",
+        "A2"
+      ],
+      [
+        "D2",
+        "F#2",
+        "C3"
+      ],
+      [
+        "D2",
+        "F#2",
+        "C3"
+      ],
+      [
+        "G2",
+        "B2",
+        "D3"
+      ],
+      [
+        "G2",
+        "B2",
+        "D3"
+      ],
+      [
+        "E2",
+        "G2",
+        "B2"
+      ],
+      [
+        "C2",
+        "E2",
+        "G2"
+      ],
+      [
+        "G2",
+        "B2",
+        "D3"
+      ],
+      [
+        "D2",
+        "F#2",
+        "C3"
+      ],
+      [
+        "G2",
+        "B2",
+        "D3"
+      ],
+      [
+        "D2",
+        "F#2",
+        "C3"
+      ],
+      [
+        "G2",
+        "B2",
+        "D3"
+      ],
+      [
+        "D2",
+        "F#2",
+        "C3"
+      ],
+      [
+        "G2",
+        "B2",
+        "D3"
+      ],
+      [
+        "D2",
+        "F#2",
+        "C3"
+      ],
+      [
+        "G2",
+        "B2",
+        "D3"
+      ],
+      [
+        "G2",
+        "B2",
+        "D3"
+      ]
+    ]
+  }
+}

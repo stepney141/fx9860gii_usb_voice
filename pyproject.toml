@@ -1,0 +1,13 @@
+[project]
+name = "fx9860gii-usb-voice"
+version = "0.1.0"
+description = "Receive and play PCM synthesized on an SH4 CASIO fx-9860GII."
+readme = "README.md"
+requires-python = ">=3.12"
+dependencies = [
+    "pyusb>=1.2,<2",
+    "sounddevice>=0.5,<1",
+]
+
+[tool.uv]
+package = false

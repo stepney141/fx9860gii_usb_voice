@@ -1,0 +1,16 @@
+# ローカルの Python 環境とキャッシュ
+.venv/
+__pycache__/
+*.pyc
+
+# fxSDK、ホスト、曲ごとのビルド出力
+/build-*/
+*.g1a
+
+# 試聴・録音した音声と MusicXML 取り込み時のレポート
+*.[wW][aA][vV]
+/songs/*_report.json
+
+# README とテストで使う同梱デモだけは変換済みの楽譜も管理する
+*.[cC][vV]1
+!/demos/*.[cC][vV]1
