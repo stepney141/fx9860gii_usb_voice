@@ -14,6 +14,27 @@ make render INPUT=demos/DAISY.CV1 OUTPUT=build-host/daisy.wav
 
 生成された `build-host/daisy.wav` を音楽プレーヤーで開くと、「Daisy Bell」を聴けます。「千本桜」を試すには、入力を `demos/SENBON.CV1` に、出力を別のWAV名に替えます。演奏時間は実行時に表示されます。伴奏のある曲は、コマンドの末尾に `ACCOMPANIMENT=0` を付けると歌声だけを試聴できます。
 
+「Ievan Polkka」中間部のスキャットは、初音ミク版で知られるフレーズをかなで歌う約16秒の独唱です。次のコマンドで1周分を試聴できます。
+
+```sh
+make render INPUT=demos/IEVAN.CV1 OUTPUT=build-host/ievan-polkka-scat.wav
+```
+
+「蛍の光」は、日本語の歌詞で1番を歌う48秒の独唱です。
+
+```sh
+make render INPUT=demos/HOTARU.CV1 OUTPUT=build-host/hotaru-no-hikari.wav
+```
+
+歌声の既定方式はフォルマント合成です。声帯の閉鎖を模したパルスを音高に合わせて繰り返し、音素ごとに中心周波数を変える3つの共鳴フィルターに通します。たとえば「あ」から「い」に移ると、音程を保ったまま第1フォルマントが下がり、第2フォルマントが上がります。摩擦音や破裂音にはノイズを使います。
+
+同じ発音と音程で音色を聴き比べるには、次の2つのWAVを生成します。電卓で楽譜を演奏するときはフォルマント合成を使います。
+
+```sh
+make render INPUT=demos/SENBON.CV1 OUTPUT=build-host/senbon-formant.wav ACCOMPANIMENT=0
+make render INPUT=demos/SENBON.CV1 OUTPUT=build-host/senbon-additive.wav ACCOMPANIMENT=0 VOICE_ENGINE=additive
+```
+
 ## 実機で演奏する
 
 必要な機材はSH4版のfx-9860GII、データ通信対応のUSB Mini-Bケーブル、音声を再生できるPCです。以下はArch Linuxのローカルデスクトップでの手順です。

@@ -1,5 +1,13 @@
 # Song sources and transcription decisions
 
+## Hotaru no Hikari
+
+The [CalcVoice score](hotaru_no_hikari.json) sets the first verse of 稲垣千頴's Japanese lyrics to the Scottish tune “Auld Lang Syne.” It follows the melody of No. 20, 「蛍」, in 『小学唱歌集 初編』, including the one-beat pickup, the slurs on a single vowel and the rests at the ends of phrases. This solo arrangement transposes the melody from G major to D major and uses 80 BPM. [Original score and lyrics](https://dl.ndl.go.jp/pid/992051/1/20) · [Wikisource transcription](https://ja.wikisource.org/w/index.php?oldid=179923)
+
+## Ievan Polkka
+
+The [CalcVoice score](ievan_polkka_scat.json) follows all 16 written measures of PrettyPitch's kana scat example. The example supplies the pitches, rests and syllable assignments for the traditional Finnish tune. This arrangement halves the written note values and sets the quarter note to 119 BPM. The final rest completes the loop. For つぁ and とぅ, the score specifies consonants and vowels directly. [PrettyPitch source score](https://github.com/wavtechyukky/PrettyPitch/blob/fed816e8eeebe9cdcc43e545594bbae5a6d6ba1c/examples/ievan_polkka_200.musicxml)
+
 ## Senbonzakura
 
 The melody was transcribed from the MusicXML score originally named

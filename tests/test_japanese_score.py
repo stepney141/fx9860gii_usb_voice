@@ -54,6 +54,7 @@ class JapaneseScoreTests(unittest.TestCase):
         cls.lib.score_decode.restype = ctypes.c_int
         cls.lib.song_synth_init.argtypes = [ctypes.POINTER(Score), ctypes.c_bool]
         cls.lib.song_synth_init.restype = ctypes.c_int
+        cls.lib.song_synth_init_engine.argtypes = [ctypes.POINTER(Score), ctypes.c_bool, ctypes.c_int]
         cls.lib.song_synth_render.argtypes = [ctypes.POINTER(ctypes.c_int16), ctypes.c_uint]
         cls.lib.song_synth_render.restype = ctypes.c_uint
         spec = importlib.util.spec_from_file_location("japanese_score_compiler", ROOT / "tools/compile_song.py")
@@ -69,8 +70,11 @@ class JapaneseScoreTests(unittest.TestCase):
     def compile(self, source):
         return self.decode(self.compiler.compile_score(source))
 
-    def render(self, score, accompaniment=False, chunks=None):
-        self.assertEqual(self.lib.song_synth_init(ctypes.byref(score), accompaniment), 0)
+    def render(self, score, accompaniment=False, chunks=None, additive=False):
+        if additive:
+            self.assertEqual(self.lib.song_synth_init_engine(ctypes.byref(score), accompaniment, 1), 0)
+        else:
+            self.assertEqual(self.lib.song_synth_init(ctypes.byref(score), accompaniment), 0)
         signal = []
         index = 0
         while len(signal) < score.total_samples:
@@ -95,7 +99,7 @@ class JapaneseScoreTests(unittest.TestCase):
         self.assertEqual(score.total_samples, 388000)
         for accompaniment, digest in LEGACY_PCM_SHA256.items():
             with self.subTest(accompaniment=accompaniment):
-                pcm = array.array("h", self.render(score, accompaniment))
+                pcm = array.array("h", self.render(score, accompaniment, additive=True))
                 if sys.byteorder != "little":
                     pcm.byteswap()
                 self.assertEqual(hashlib.sha256(pcm.tobytes()).hexdigest(), digest)

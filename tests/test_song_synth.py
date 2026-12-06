@@ -141,6 +141,25 @@ class SongSynthTests(unittest.TestCase):
         self.assertNotEqual(signatures["S"], signatures["SH"])
         self.assertNotEqual(signatures["S"], signatures["Z"])
 
+    def test_formant_bands_follow_vowel_at_two_pitches(self):
+        # Measure a harmonic near each vowel's F1 and F2. Short windows
+        # tolerate the 5 Hz vibrato; skip the attack and release.
+        for pitch in (125, 150):
+            spectra = {}
+            for phone in ("AA", "IY"):
+                score = make_score(2400, [(0, 2400, pitch * 1000, phone, 127)])
+                signal = self.render(score)[320:1920]
+                for center in (280, 700, 1100, 2250):
+                    frequency = round(center / pitch) * pitch
+                    spectra[phone, center] = sum(
+                        tone_magnitude(signal[i:i + 200], frequency)
+                        for i in range(0, len(signal), 200)
+                    )
+            for center, stronger, weaker in ((280, "IY", "AA"), (700, "AA", "IY"),
+                                             (1100, "AA", "IY"), (2250, "IY", "AA")):
+                with self.subTest(pitch=pitch, center=center):
+                    self.assertGreater(spectra[stronger, center], 2 * spectra[weaker, center])
+
     def test_unvoiced_stops_have_closure_before_their_bursts(self):
         for phone in ("P", "T", "K"):
             with self.subTest(phone=phone):

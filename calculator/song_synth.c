@@ -8,18 +8,10 @@
  * approximation parameters. Japanese reading and mora timing are explicit
  * score-compiler inputs, not text-to-speech inference.
  *
- * A periodic source is formed by adding harmonics with three spectral peaks.
- * Vowels and voiced consonants interpolate between these spectra. Fricatives
- * use bounded, simply filtered pseudorandom noise; stops add a short burst
- * after a closure. Liquids and nasals use approximate voiced spectra. These
- * are demonstration parameters, not measured phonetic data or a general TTS
- * engine. Diphthong timing, syllables and notes come from the external score.
- *
- * The vowel design follows the same additive method as synth.c. Its starting
- * reference is https://csound.com/docs/manual/MiscFormants.html; English vowel
- * and consonant adjustments here are heuristic. There is no resonant IIR
- * filter, floating-point operation, allocation, or OS call during rendering.
- * The only stored waveform is one mathematical sine period.
+ * The default voice excites three parallel fixed-point resonators with a
+ * periodic closure pulse. The additive voice is retained for A/B previews.
+ * Both use the same heuristic phone targets, consonant noise, vibrato and
+ * score timing. All audio is generated without allocation or floating point.
  */
 
 #define HARMONICS 32u
@@ -127,8 +119,29 @@ typedef struct {
     uint8_t weight;
 } AccompVoice;
 
+/* For each formant, H(z) = (1-z^-2)/(1-a*z^-1+r^2*z^-2).
+ * 'a' is 2*r*cos(2*pi*F/Fs) in Q14. Interpolate only a, keeping
+ * the pole radius fixed through adjacent voiced phones. */
+typedef struct {
+    int32_t a, start_a, target_a;
+    int32_t y1, y2;
+} Resonator;
+
+typedef struct {
+    Resonator band[3];
+    int32_t pulse_tail, x1, x2;
+    int32_t gain, start_gain, target_gain;
+    int32_t upper_gain, start_upper_gain, target_upper_gain;
+    bool active;
+} FormantVoice;
+
+/* round(16384 * exp(-pi * bandwidth / 8000)), for 90, 120, 160 Hz. */
+static const int32_t radius[3] = {15815, 15630, 15386};
+
 typedef struct {
     Score const *score;
+    SongVoiceEngine engine;
+    FormantVoice tract;
     ScoreVoiceEvent const *event;
     unsigned next_voice;
     unsigned next_accompaniment;
@@ -177,53 +190,13 @@ static uint32_t phase_step(uint32_t pitch_millihz)
                     / (SCORE_SAMPLE_RATE * 1000u));
 }
 
-static void start_voice(ScoreVoiceEvent const *event)
+static void set_additive_target(ScoreVoiceEvent const *event, Phone const *phone, uint32_t peak)
 {
     static const uint16_t widths[3] = {90, 120, 160};
     static const uint16_t gains[3] = {32768, 24576, 16384};
-    Phone const *phone = &phones[event->phoneme];
     uint32_t weights[HARMONICS];
     uint32_t total = 0u;
-    uint32_t peak = VOICE_PEAK * event->velocity * phone->voiced_level / (127u * 255u);
-    uint32_t end = event->start_sample + event->duration_samples;
     unsigned h;
-
-    bool continuation = (event->flags & SCORE_VOICE_CONTINUATION) != 0u;
-    /* A pitch segment must not restart a stop burst or a fricative envelope.
-     * The decoder validates the continuation chain before rendering begins. */
-    if(!continuation) {
-        unsigned next = state.next_voice;
-        state.phoneme_start = event->start_sample;
-        while(next < state.score->voice_count &&
-                (state.score->voices[next].flags & SCORE_VOICE_CONTINUATION)) {
-            ScoreVoiceEvent const *following = &state.score->voices[next++];
-            end = following->start_sample + following->duration_samples;
-        }
-        state.phoneme_end = end;
-        state.release_voice = next == state.score->voice_count
-            || state.score->voices[next].start_sample != end
-            || state.score->voices[next].phoneme == PH_SIL
-            || state.score->voices[next].phoneme == PH_JP_Q;
-    }
-    if(continuation && state.base_step == phase_step(event->pitch_millihz)
-            && state.voice_velocity == event->velocity) {
-        state.event = event;
-        return;
-    }
-    state.event = event;
-    state.voice_velocity = event->velocity;
-    state.noise_amplitude = (uint16_t)(
-        NOISE_PEAK * event->velocity * phone->noise_level / (127u * 255u));
-    state.base_step = phase_step(event->pitch_millihz);
-    if(continuation) {
-        int32_t delta = (int32_t)((int64_t)state.base_step * state.vibrato_value
-                / (INT64_C(32768) * 160));
-        state.step = (uint32_t)((int64_t)state.base_step + delta);
-    } else {
-        state.step = state.base_step;
-        state.control_left = 0u;
-    }
-    state.ramp_age = 0u;
     state.harmonic_count = event->pitch_millihz == 0u ? 0u : (unsigned)(
         UINT64_C(360000000) / ((uint64_t)event->pitch_millihz * 101u));
     /* The numerator is 3.6 kHz in mHz, with a 1% vibrato allowance. */
@@ -265,6 +238,88 @@ static void start_voice(ScoreVoiceEvent const *event)
         state.target_amplitude[h] = (uint16_t)((uint64_t)weights[h] * peak / total);
 }
 
+static void set_formant_target(Phone const *phone, uint32_t peak, bool nasal)
+{
+    FormantVoice *tract = &state.tract;
+    if(phone->voiced_level == 0u) {
+        *tract = (FormantVoice){0};
+        return;
+    }
+    for(unsigned f = 0; f < 3; ++f) {
+        Resonator *band = &tract->band[f];
+        uint32_t angle = phase_step(1000u * phone->formant[f]);
+        int32_t cosine = sine_q15(angle + UINT32_C(0x40000000));
+        band->target_a = radius[f] * cosine / 16384;
+        band->start_a = tract->active ? band->a : band->target_a;
+    }
+    tract->start_gain = tract->gain;
+    tract->target_gain = (int32_t)peak;
+    /* F2 and F3 carry 1/2 and 1/4 of F1's weight, reduced for nasals. */
+    tract->target_upper_gain = nasal ? 256 : 1024;
+    tract->start_upper_gain = tract->active ? tract->upper_gain : tract->target_upper_gain;
+    if(!tract->active) {
+        state.phase = 0u;
+        tract->pulse_tail = 4096;
+    }
+    tract->active = true;
+}
+
+static void start_voice(ScoreVoiceEvent const *event)
+{
+    Phone const *phone = &phones[event->phoneme];
+    uint32_t peak = VOICE_PEAK * event->velocity * phone->voiced_level / (127u * 255u);
+    uint32_t end = event->start_sample + event->duration_samples;
+
+    bool continuation = (event->flags & SCORE_VOICE_CONTINUATION) != 0u;
+    /* A pitch segment must not restart a stop burst or a fricative envelope.
+     * The decoder validates the continuation chain before rendering begins. */
+    if(!continuation) {
+        unsigned next = state.next_voice;
+        state.phoneme_start = event->start_sample;
+        while(next < state.score->voice_count &&
+                (state.score->voices[next].flags & SCORE_VOICE_CONTINUATION)) {
+            ScoreVoiceEvent const *following = &state.score->voices[next++];
+            end = following->start_sample + following->duration_samples;
+        }
+        state.phoneme_end = end;
+        state.release_voice = next == state.score->voice_count
+            || state.score->voices[next].start_sample != end
+            || state.score->voices[next].phoneme == PH_SIL
+            || state.score->voices[next].phoneme == PH_JP_Q
+            || (state.engine == SONG_VOICE_FORMANT
+                && phones[state.score->voices[next].phoneme].voiced_level == 0u);
+    }
+    if(continuation && state.base_step == phase_step(event->pitch_millihz)
+            && state.voice_velocity == event->velocity) {
+        state.event = event;
+        return;
+    }
+    bool same_velocity = state.voice_velocity == event->velocity;
+    state.event = event;
+    state.voice_velocity = event->velocity;
+    state.noise_amplitude = (uint16_t)(
+        NOISE_PEAK * event->velocity * phone->noise_level / (127u * 255u));
+    state.base_step = phase_step(event->pitch_millihz);
+    if(continuation) {
+        int32_t delta = (int32_t)((int64_t)state.base_step * state.vibrato_value
+                / (INT64_C(32768) * 160));
+        state.step = (uint32_t)((int64_t)state.base_step + delta);
+    } else {
+        state.step = state.base_step;
+        state.control_left = 0u;
+    }
+    /* A pitch-only segment keeps the vocal tract and its transition intact. */
+    if(state.engine == SONG_VOICE_FORMANT && continuation && same_velocity) return;
+    state.ramp_age = 0u;
+    if(state.engine == SONG_VOICE_FORMANT) {
+        bool nasal = event->phoneme == PH_M || event->phoneme == PH_N
+            || event->phoneme == PH_NG || event->phoneme == PH_JP_N;
+        set_formant_target(phone, peak, nasal);
+    } else {
+        set_additive_target(event, phone, peak);
+    }
+}
+
 static void start_accompaniment(ScoreAccompEvent const *event)
 {
     static const uint16_t peaks[SCORE_ACCOMP_CHANNELS] = {6000, 4200, 4200};
@@ -298,7 +353,10 @@ static void advance_events(void)
         bool contiguous = state.next_voice < state.score->voice_count
             && state.score->voices[state.next_voice].start_sample == state.position;
         state.event = NULL;
-        if(!contiguous) memset(state.amplitude, 0, sizeof state.amplitude);
+        if(!contiguous) {
+            if(state.engine == SONG_VOICE_FORMANT) state.tract = (FormantVoice){0};
+            else memset(state.amplitude, 0, sizeof state.amplitude);
+        }
     }
     while(state.next_voice < state.score->voice_count &&
             state.score->voices[state.next_voice].start_sample <= state.position) {
@@ -317,15 +375,30 @@ static void advance_events(void)
     }
 }
 
+static int32_t interpolate(int32_t start, int32_t target)
+{
+    return start + (target - start) * (int32_t)state.ramp_age / (int32_t)SPECTRAL_RAMP;
+}
+
 static void update_voice_control(void)
 {
     unsigned h;
     if(state.ramp_age <= SPECTRAL_RAMP) {
         if(state.ramp_age % SPECTRAL_TICK == 0u) {
-            for(h = 0u; h < state.harmonic_count; ++h)
-                state.amplitude[h] = (uint16_t)(
-                    ((uint32_t)state.start_amplitude[h] * (SPECTRAL_RAMP - state.ramp_age)
-                    + (uint32_t)state.target_amplitude[h] * state.ramp_age) / SPECTRAL_RAMP);
+            if(state.engine == SONG_VOICE_FORMANT) {
+                FormantVoice *tract = &state.tract;
+                for(unsigned f = 0; f < 3; ++f) {
+                    Resonator *band = &tract->band[f];
+                    band->a = interpolate(band->start_a, band->target_a);
+                }
+                tract->gain = interpolate(tract->start_gain, tract->target_gain);
+                tract->upper_gain = interpolate(tract->start_upper_gain, tract->target_upper_gain);
+            } else {
+                for(h = 0u; h < state.harmonic_count; ++h)
+                    state.amplitude[h] = (uint16_t)(
+                        ((uint32_t)state.start_amplitude[h] * (SPECTRAL_RAMP - state.ramp_age)
+                        + (uint32_t)state.target_amplitude[h] * state.ramp_age) / SPECTRAL_RAMP);
+            }
         }
         ++state.ramp_age;
     }
@@ -390,6 +463,50 @@ static uint32_t noise_envelope(Phone const *phone, uint32_t age, uint32_t durati
     return gain;
 }
 
+static int32_t render_formants(void)
+{
+    FormantVoice *tract = &state.tract;
+    if(!tract->active) return 0;
+
+    /* Split a glottal closure pulse between adjacent samples according to
+     * the fractional wrap time. The phase increment carries the score's F0. */
+    int32_t excitation = tract->pulse_tail;
+    tract->pulse_tail = 0;
+    uint32_t next = state.phase + state.step;
+    if(next < state.phase) {
+        /* Approximate 4096 * next / step without a wide multiply. */
+        uint32_t scale = (state.step >> 12) + 1u;
+        int32_t early = (int32_t)(next / scale);
+        excitation += early;
+        tract->pulse_tail = 4096 - early;
+    }
+    int32_t drive = excitation - tract->x2;
+    tract->x2 = tract->x1;
+    tract->x1 = excitation;
+
+    int32_t y[3];
+    for(unsigned f = 0; f < 3; ++f) {
+        Resonator *band = &tract->band[f];
+        int32_t r2 = radius[f] * radius[f] / 16384;
+        int32_t feedback = band->a * band->y1 - r2 * band->y2;
+        int32_t value = feedback / 16384 + drive;
+        /* Bound the delay line even during abrupt retuning. With |y| <=
+         * 30000, both feedback products and their difference fit int32_t. */
+        if(value > 30000) value = 30000;
+        if(value < -30000) value = -30000;
+        band->y2 = band->y1;
+        band->y1 = value;
+        y[f] = value;
+    }
+    int32_t signal = y[0] + (2 * y[1] + y[2]) * tract->upper_gain / 4096;
+    /* Compress large resonant peaks before applying the mixer's ceiling. */
+    if(signal > 6000) signal = 6000 + (signal - 6000) / 4;
+    if(signal < -6000) signal = -6000 + (signal + 6000) / 4;
+    if(signal > (int32_t)VOICE_PEAK) signal = (int32_t)VOICE_PEAK;
+    if(signal < -(int32_t)VOICE_PEAK) signal = -(int32_t)VOICE_PEAK;
+    return signal * tract->gain / (int32_t)VOICE_PEAK;
+}
+
 static int32_t render_voice(void)
 {
     ScoreVoiceEvent const *event = state.event;
@@ -403,12 +520,16 @@ static int32_t render_voice(void)
     phone = &phones[event->phoneme];
     age = state.position - state.phoneme_start;
     update_voice_control();
-    harmonic_phase = state.phase;
-    for(h = 0u; h < state.harmonic_count; ++h) {
-        periodic += sine_q15(harmonic_phase) * state.amplitude[h];
-        harmonic_phase += state.phase;
+    if(state.engine == SONG_VOICE_FORMANT) {
+        periodic = render_formants();
+    } else {
+        harmonic_phase = state.phase;
+        for(h = 0u; h < state.harmonic_count; ++h) {
+            periodic += sine_q15(harmonic_phase) * state.amplitude[h];
+            harmonic_phase += state.phase;
+        }
+        periodic /= (int32_t)Q15_ONE;
     }
-    periodic /= (int32_t)Q15_ONE;
     if(state.release_voice) {
         uint32_t remaining = state.phoneme_end - 1u - state.position;
         if(remaining < VOICE_RELEASE)
@@ -517,8 +638,14 @@ static bool valid_score(Score const *score)
 
 int song_synth_init(Score const *score, bool accompaniment)
 {
+    return song_synth_init_engine(score, accompaniment, SONG_VOICE_FORMANT);
+}
+
+int song_synth_init_engine(Score const *score, bool accompaniment, SongVoiceEngine engine)
+{
     memset(&state, 0, sizeof state);
-    if(!valid_score(score)) return -1;
+    if(!valid_score(score) || (engine != SONG_VOICE_FORMANT && engine != SONG_VOICE_ADDITIVE)) return -1;
+    state.engine = engine;
     state.score = score;
     state.random = UINT32_C(0x6d2b79f5);
     state.ramp_age = SPECTRAL_RAMP + 1u;
@@ -565,7 +692,7 @@ unsigned song_synth_render(int16_t *out, unsigned capacity)
         state.voice_gain = advance_gain(state.voice_gain, state.voice_target);
         sample = render_voice() * (int32_t)state.voice_gain / (int32_t)Q15_ONE;
         sample += render_accompaniment();
-        /* Voiced harmonics <= 10000, noise <= 6500, accompaniment <= 14400.
+        /* Periodic voice <= 10000, noise <= 6500, accompaniment <= 14400.
          * Interpolation and envelopes cannot increase those bounds. All
          * signed arithmetic stays inside int32_t; the sum <= 30900 fits int16_t.
          */

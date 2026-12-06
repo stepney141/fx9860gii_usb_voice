@@ -4,7 +4,8 @@
 PYTHON = uv run --locked python
 HOST_CFLAGS = -std=c11 -O2 -Wall -Wextra -Werror
 ACCOMPANIMENT ?= 1
-export INPUT OUTPUT MAPPING REPORT ACCOMPANIMENT
+VOICE_ENGINE ?= formant
+export INPUT OUTPUT MAPPING REPORT ACCOMPANIMENT VOICE_ENGINE
 
 test:
 	$(PYTHON) -m unittest discover -s tests -v
@@ -38,7 +39,7 @@ render: check-io build-host/render_song
 			$(PYTHON) tools/compile_song.py --output="$$score" -- "$$INPUT" || exit; \
 			;; \
 	esac; \
-	build-host/render_song "$$score" "$$OUTPUT" "$$ACCOMPANIMENT"
+	build-host/render_song "$$score" "$$OUTPUT" "$$ACCOMPANIMENT" "$$VOICE_ENGINE"
 
 render-tone: build-host/render_synth
 	build-host/render_synth build-host/tone.wav 0 3

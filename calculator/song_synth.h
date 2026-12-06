@@ -7,11 +7,16 @@
 
 #define SONG_SYNTH_PEAK_BOUND 31000
 
+typedef enum { SONG_VOICE_FORMANT, SONG_VOICE_ADDITIVE } SongVoiceEngine;
+
 /* One portable, allocation-free synthesizer instance. The validated score is
  * borrowed and must remain alive and unchanged until rendering has finished.
  * All sound is calculated from score events; no recorded audio is used.
  */
 int song_synth_init(Score const *score, bool accompaniment);
+
+/* Select the voice explicitly for comparisons. init() uses formant synthesis. */
+int song_synth_init_engine(Score const *score, bool accompaniment, SongVoiceEngine engine);
 
 /* Return the number of samples written, at most capacity. After total_samples
  * this returns zero. The unused part of out is not written. Samples are native

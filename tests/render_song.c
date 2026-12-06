@@ -1,6 +1,6 @@
 /* Host-only development preview. The calculator uses the same synthesizer;
  * the normal USB receiver never synthesizes a waveform on the PC.
- * Usage: render_song input.CV1 output.wav [0|1 accompaniment]
+ * Usage: render_song input.CV1 output.wav [0|1 accompaniment] [formant|additive]
  */
 #include <stdbool.h>
 #include <stdint.h>
@@ -33,6 +33,7 @@ int main(int argc, char **argv)
     size_t bytes;
     ScoreResult decoded;
     bool accompaniment = true;
+    SongVoiceEngine engine = SONG_VOICE_FORMANT;
     uint8_t header[44] = {0};
     uint8_t encoded[512];
     int16_t samples[256];
@@ -40,11 +41,14 @@ int main(int argc, char **argv)
     unsigned i;
     int failed = 0;
 
-    if(argc < 3 || argc > 4 || (argc == 4 && strcmp(argv[3], "0") != 0 && strcmp(argv[3], "1") != 0)) {
-        fprintf(stderr, "Usage: %s input.CV1 output.wav [0|1 accompaniment]\n", argv[0]);
+    if(argc < 3 || argc > 5
+            || (argc >= 4 && strcmp(argv[3], "0") != 0 && strcmp(argv[3], "1") != 0)
+            || (argc == 5 && strcmp(argv[4], "formant") != 0 && strcmp(argv[4], "additive") != 0)) {
+        fprintf(stderr, "Usage: %s input.CV1 output.wav [0|1 accompaniment] [formant|additive]\n", argv[0]);
         return 2;
     }
-    if(argc == 4) accompaniment = argv[3][0] == '1';
+    if(argc == 5 && strcmp(argv[4], "additive") == 0) engine = SONG_VOICE_ADDITIVE;
+    if(argc >= 4) accompaniment = argv[3][0] == '1';
     input = fopen(argv[1], "rb");
     if(input == NULL) { perror(argv[1]); return 1; }
     bytes = fread(file_data, 1u, sizeof file_data, input);
@@ -56,7 +60,7 @@ int main(int argc, char **argv)
         fprintf(stderr, "Invalid score: %s\n", score_error_string(decoded));
         return 1;
     }
-    if(song_synth_init(&score, accompaniment) != 0) {
+    if(song_synth_init_engine(&score, accompaniment, engine) != 0) {
         fprintf(stderr, "The synthesizer rejected the decoded score\n");
         return 1;
     }
