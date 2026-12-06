@@ -26,7 +26,7 @@ GINT_HEADER = r"""
 #include <stdint.h>
 enum { C_WHITE = 0, C_BLACK = 1 };
 enum { KEYEV_NONE = 0, KEYEV_DOWN = 1 };
-enum { KEY_EXIT = 1, KEY_EXE, KEY_F1, KEY_F2, KEY_F3, KEY_F4, KEY_F6,
+enum { KEY_EXIT = 1, KEY_EXE, KEY_F1, KEY_F2, KEY_F3, KEY_F4, KEY_F5, KEY_F6,
     KEY_UP, KEY_DOWN, KEY_LEFT, KEY_RIGHT };
 #define DWIDTH 128
 typedef struct { int type, key; } key_event_t;
@@ -77,7 +77,7 @@ static char const *scenario;
 static unsigned allocation_calls, allocated, released, open_calls, close_calls;
 static unsigned render_calls, tone_render_calls, commits, decode_calls, menu_keys;
 static unsigned load_calls, scripted_keys, scrolled_names;
-static bool picker_entered;
+static bool picker_entered, stream_f5_delivered;
 static bool ready, menu_started, usb_active, exit_delivered;
 static bool voice_enabled = true, backing_enabled, initial_backing, f4_delivered;
 static unsigned voice_enable_calls, voice_disable_calls, backing_enable_calls;
@@ -192,6 +192,8 @@ key_event_t getkey(void)
     }
     if(!ready || menu_started || is("menu_cancel"))
         return (key_event_t){KEYEV_DOWN, KEY_EXIT};
+    if(is("loop_off") && menu_keys++ == 0u)
+        return (key_event_t){KEYEV_DOWN, KEY_F5};
     if(is("tone") && menu_keys++ == 0u)
         return (key_event_t){KEYEV_DOWN, KEY_F3};
     if(is("backing_menu") || is("backing_menu_song")) {
@@ -211,7 +213,12 @@ key_event_t pollevent(void)
         f4_delivered = true;
         return (key_event_t){KEYEV_DOWN, KEY_F4};
     }
-    bool cancel = is("wait_cancel") || (is("stream_cancel") && commits > 0u);
+    if(!stream_f5_delivered && ((is("loop_exit") && commits == 1u)
+            || (is("loop_off") && commits == 3u))) {
+        stream_f5_delivered = true;
+        return (key_event_t){KEYEV_DOWN, KEY_F5};
+    }
+    bool cancel = (is("loop_exit") && commits == 3u) || is("wait_cancel") || (is("stream_cancel") && commits > 0u);
     if(usb_active && cancel && !exit_delivered) {
         exit_delivered = true;
         return (key_event_t){KEYEV_DOWN, KEY_EXIT};
@@ -483,6 +490,17 @@ class MainMemoryTests(unittest.TestCase):
                     self.assertGreater(report["tone_renders"], 0)
                     self.assertEqual(report["renders"], 0)
                     self.assertEqual(report["decodes"], int(name == "tone"))
+
+    def test_f5_repeats_in_one_stream_until_disabled_or_stopped(self):
+        for name, blocks in (("loop_off", 4), ("loop_exit", 3)):
+            with self.subTest(scenario=name):
+                report = self.scenario(name)
+                self.assertEqual(report["result"], 0)
+                self.assertEqual(report["renders"], blocks)
+                self.assertEqual(report["voice_enables"], 2)
+                self.assertEqual(report["commits"], blocks + 1)
+                self.assertEqual(report["usb_open"], 1)
+                self.assertEqual(report["decodes"], 1)
 
     def test_f4_reaches_backing_only_before_start_while_waiting_and_during_stream(self):
         for name, voice_blocks in (("backing_menu", 0), ("backing_wait", 0),

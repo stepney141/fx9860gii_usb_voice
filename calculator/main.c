@@ -30,6 +30,7 @@ static usb_fxlink_header_t header;
 static volatile int commit_done;
 static bool stop_requested;
 static bool tone_mode;
+static bool loop_enabled;
 static bool accompaniment = true;
 static bool backing_only;
 static SongFileName selected_song;
@@ -56,6 +57,11 @@ static void put32le(uint8_t *p, uint32_t v)
     p[3] = (uint8_t)(v >> 24);
 }
 
+static void show_loop(void)
+{
+    dtext(1, 56, C_BLACK, loop_enabled ? "F5 loop ON" : "F5 loop OFF");
+}
+
 static void screen(char const *status)
 {
     screen_status = status;
@@ -78,6 +84,7 @@ static void screen(char const *status)
         (unsigned)(generated_samples / (SYNTH_SAMPLE_RATE / 10) % 10),
         (unsigned)(total_samples / SYNTH_SAMPLE_RATE),
         (unsigned)(total_samples / (SYNTH_SAMPLE_RATE / 10) % 10));
+    show_loop();
     dupdate();
 }
 
@@ -87,6 +94,10 @@ static void poll_keys(void)
     while((ev = pollevent()).type != KEYEV_NONE) {
         if(ev.type != KEYEV_DOWN) continue;
         if(ev.key == KEY_EXIT) stop_requested = true;
+        if(ev.key == KEY_F5) {
+            loop_enabled = !loop_enabled;
+            screen(screen_status);
+        }
         if(ev.key == KEY_F2) {
             accompaniment = !accompaniment;
             if(!tone_mode) song_synth_set_accompaniment(accompaniment);
@@ -169,10 +180,12 @@ static int start_menu(void)
             dprint(1, 36, C_BLACK, "F2 back %s F4 %s", accompaniment ? "ON" : "OFF",
                 backing_only ? "mix" : "only");
         }
-        dtext(1, 49, C_BLACK, "EXE start  F6 files");
+        dtext(1, 46, C_BLACK, "EXE start  F6 files");
+        show_loop();
         dupdate();
         int key = getkey().key;
         if(key == KEY_EXIT || key == KEY_EXE || key == KEY_F6) return key;
+        if(key == KEY_F5) loop_enabled = !loop_enabled;
         if(!has_song) continue;
         offset = scroll_name(selected_song, offset, DWIDTH - 30, key);
         if(key == KEY_F1) { tone_mode = false; backing_only = false; }
@@ -305,6 +318,20 @@ static bool prepare_song(SongStorage *storage)
     }
 }
 
+static bool start_pass(Score const *score)
+{
+    if(tone_mode) {
+        synth_init(SYNTH_MODE_TONE);
+        total_samples = SYNTH_SAMPLE_RATE * TONE_SECONDS;
+    } else {
+        if(song_synth_init(score, accompaniment) != 0) return false;
+        song_synth_set_voice(!backing_only);
+        total_samples = score->total_samples;
+    }
+    generated_samples = 0;
+    return true;
+}
+
 int main(void)
 {
     if(!isSH4()) {
@@ -325,16 +352,9 @@ int main(void)
     }
     if(!prepare_song(storage)) goto cleanup;
     Score *score = &storage->score;
-    if(tone_mode) {
-        synth_init(SYNTH_MODE_TONE);
-        total_samples = SYNTH_SAMPLE_RATE * TONE_SECONDS;
-    } else {
-        if(song_synth_init(score, accompaniment) != 0) {
-            exit_code = 1;
-            goto cleanup;
-        }
-        song_synth_set_voice(!backing_only);
-        total_samples = score->total_samples;
+    if(!start_pass(score)) {
+        exit_code = 1;
+        goto cleanup;
     }
     screen("Start PC receiver");
     int rc = usb_open(interfaces, GINT_CALL_NULL);
@@ -378,6 +398,10 @@ int main(void)
         ++sequence;
         remaining -= n;
         generated_samples += n;
+        if(!remaining && loop_enabled && !stop_requested) {
+            if(!start_pass(score)) { rc = -101; break; }
+            remaining = total_samples;
+        }
         unsigned second = generated_samples / SYNTH_SAMPLE_RATE;
         if(second != last_second) {
             last_second = second;
